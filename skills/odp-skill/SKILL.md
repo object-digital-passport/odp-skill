@@ -1,5 +1,5 @@
 ---
-name: odp-spec-navigator
+name: odp-skill
 description: Navigation aid for the Object Digital Passport (ODP) specification repository. Use when a task involves ODP, an ODP passport, .odpass bundles, Passport IDs (ODP-YYYY-MM-NNNNNNNNN), Profile IDs, the ODP registry contracts, SPEC.md, chain/generations.json, ODP test vectors or schemas, or when you must decide which ODP document is normative, which generation (v0.6 legacy vs v0.7) applies, or where a rule is defined and how to cite it.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   navigation-aid-only: "true"
 ---
 
-# ODP specification navigator
+# ODP specification skill
 
 This skill helps you find your way around the ODP `specifications` repository. It is **a navigation aid, not a source of truth** and it contains no specification text.
 
@@ -65,7 +65,7 @@ More: [references/cite-and-verify.md](references/cite-and-verify.md).
 The skill stores section numbers, headings and file paths, not spec text, so it only goes stale when `SPEC.md` is renumbered or files move. After such a change, clone the `specifications` repository (`main`) and run, from this repository:
 
 ```bash
-node skills/odp-spec-navigator/scripts/check-links.mjs /path/to/specifications
+node skills/odp-skill/scripts/check-links.mjs /path/to/specifications
 ```
 
 It checks that every `SPEC §N` heading listed in [references/spec-sections.md](references/spec-sections.md) still exists with the same title and that every repository path mentioned in the skill still exists. Fix any reported line, re-run, and keep the skill free of copied spec text. The script checks existence only; it does not check that the descriptions are still accurate, so re-read changed sections.

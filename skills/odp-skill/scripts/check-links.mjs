@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks that SPEC sections and repository paths named in this skill still exist.
-// Usage: node skills/odp-spec-navigator/scripts/check-links.mjs <path-to-specifications-checkout>
+// Usage: node skills/odp-skill/scripts/check-links.mjs <path-to-specifications-checkout>
 // (or set ODP_SPECIFICATIONS). Run it against an up-to-date checkout of the main branch.
 import fs from 'node:fs';
 import path from 'node:path';
