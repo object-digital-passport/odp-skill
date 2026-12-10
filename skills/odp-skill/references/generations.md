@@ -27,13 +27,17 @@ SPEC §7 requires the manifest to bind the generation identifier to chain ID, re
 - A new generation means a new registry. Profiles and passports stay in the generation that created them.
 - Documentation and tooling releases (for example the v0.7.1 documentation release) do not change the deployed protocol; see `docs/wiki/Versions-and-Releases.md`.
 
-## Legacy (v0.6 and earlier)
+## Legacy (v0.6 and earlier lines)
 
 - Listed in SPEC §7 "Superseded lines" (informative): separate registries, incompatible ABIs, records not migrated, still readable on chain.
 - **Not** in `chain/generations.json`, which lists approved v0.7 generations only. Do not treat the manifest as a directory of all historical registries.
 - A v0.7 client must not use legacy registries for issuance, must not substitute them for a v0.7 address, and must not report their records as verified v0.7 passports (SPEC §7).
 - A document issued under a legacy line verifies against that line's own on-chain hashes (SPEC §7). Historical notes: `docs/V0.6.md`, `docs/RELEASE_v0.6.md`. Those notes describe v0.6 and are not v0.7 rules.
 - Field names, formats and rules in v0.6 material can differ from v0.7. Do not carry v0.6 assumptions into v0.7 answers, or the reverse.
+
+## Retired 0.7 core (not v0.6)
+
+SPEC's header and §14 mention an earlier, retired 0.7 core: it reports the same `CONTRACT_VERSION` (7) as the current core but has an incompatible ABI, and its specification is kept only for audit. It is not in the "Superseded lines" table and not in `chain/generations.json`. Do not target it, and do not tell it apart from the current core by the version byte; only the authenticated manifest distinguishes them (SPEC §14).
 
 ## Later versions
 

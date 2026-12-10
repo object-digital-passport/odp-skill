@@ -9,6 +9,8 @@
 - Files: link `blob/main/<path>` for a file and `tree/main/<path>` for a directory.
 - Always say which revision you read (branch or commit) when the answer may be relied on later.
 
+Example citation, local clone at commit `53bae9c`: `SPEC §8 (SPEC.md:348, 53bae9c)` for the sentence that fixes who may revoke and the deadline per profile type. Add `CA-N.M, SPEC §22.N` for client requirements.
+
 Paraphrase or quote short passages; do not paste large parts of the specification into an answer or into this skill.
 
 ## How to verify a claim
@@ -38,3 +40,10 @@ Repository checks (from `AGENTS.md`; they are repository tests, not proof of cli
 - Is each statement a rule, explanation, implementation, deployment fact or proposal?
 - Did I read the section on `main`, or am I recalling it?
 - What did I not check?
+
+## Reviewing a change to the specification
+
+1. For every changed number or rule, search all places that may state it: `grep -rn "<value>" SPEC.md chain/contracts CHANGELOG.md docs/wiki docs/ru`.
+2. Separate a normative change from an editorial one; follow `AGENTS.md` for what needs maintainer approval.
+3. v0.7 is deployed and immutable: a text change cannot change contract behavior. If the text and `chain/contracts/` disagree, report the discrepancy.
+4. State what you did not check (for example `review/` and translations).

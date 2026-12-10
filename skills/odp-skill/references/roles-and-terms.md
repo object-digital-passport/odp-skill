@@ -12,7 +12,8 @@ The definitions live in SPEC §1.1 (Terminology) and the sections named below. T
 | Author (attestation) | SPEC §13 "Author and wallet attestations" | Separate attestation role; no mint delegation. |
 | Relayer | SPEC §1.1, §19 | Submits someone else's signed activation; gains no rights over the unit. |
 | Client application / verifier | SPEC §11, §22 | Software that prepares, issues, reads or verifies. Its obligations are in §22 and are not proof of what a given client does. |
-| Holder of an object | SPEC §1, §20 | The protocol does not establish ownership or possession. |
+
+There are exactly four profile types: `C`, `B`, `P`, `M` (SPEC §3). Other letters are not roles; if a task names one, say you did not find it in the specification. A role is not a profile type: the relayer and the author attestation are separate concepts (SPEC §1.1, §13). The protocol does not define an "owner" or "holder" role and does not establish ownership or possession (SPEC §1).
 
 ## Core terms (all in SPEC §1.1 unless noted)
 
