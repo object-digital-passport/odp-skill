@@ -18,12 +18,33 @@ let sections = 0, paths = 0;
 const spec = fs.readFileSync(path.join(root, 'SPEC.md'), 'utf8');
 const headings = new Set([...spec.matchAll(/^#{2,4} (.+)$/gm)].map(m => m[1].trim()));
 const sectionFile = path.join(skill, 'references', 'spec-sections.md');
+const lines = spec.split('\n');
+// Text of the section with this heading, up to the next heading of the same or higher level.
+function sectionText(title) {
+  const i = lines.findIndex(l => /^#{2,4} /.test(l) && l.replace(/^#+ /, '').trim() === title);
+  const level = lines[i].match(/^#+/)[0].length;
+  let j = i + 1;
+  while (j < lines.length && !(/^#+ /.test(lines[j]) && lines[j].match(/^#+/)[0].length <= level)) j++;
+  return lines.slice(i + 1, j).join('\n');
+}
 for (const line of fs.readFileSync(sectionFile, 'utf8').split('\n')) {
-  const m = line.match(/^\| §(\d+(?:\.\d+)?) \| ([^|]+?) \|/);
+  const m = line.match(/^\| §(\d+(?:\.\d+)?) \| ([^|]+?) \|(?: (N\/I|N|I) \|)?/);
   if (!m) continue;
   sections++;
-  if (!headings.has(`${m[1]}. ${m[2]}`) && !headings.has(`${m[1]} ${m[2]}`))
-    errors.push(`spec-sections.md: no SPEC heading "${m[1]}. ${m[2]}"`);
+  const key = `${m[1]}. ${m[2]}`;
+  const title = headings.has(key) ? key : `${m[1]} ${m[2]}`;
+  if (!headings.has(title)) { errors.push(`spec-sections.md: no SPEC heading "${key}"`); continue; }
+  // Status "I" (informative) is wrong if the section text carries MUST/SHOULD requirements.
+  if (m[3] === 'I' && /\b(MUST|SHOULD)\b/.test(sectionText(title)))
+    errors.push(`spec-sections.md: §${m[1]} is marked I but contains MUST/SHOULD (use N/I or N)`);
+}
+
+// 1b. Every CA-N.M mentioned must exist in SPEC, inside section 22.N.
+for (const f of files) {
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/CA-(\d+)\.(\d+)/g)) {
+    if (!spec.includes(m[0]) || ![...headings].some(h => h.startsWith(`22.${m[1]} `)))
+      errors.push(`${path.basename(f)}: ${m[0]} not found under SPEC §22.${m[1]}`);
+  }
 }
 
 // 2. Repo paths: backticked relative paths and github blob/tree/main links.

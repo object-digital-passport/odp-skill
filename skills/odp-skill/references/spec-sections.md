@@ -26,7 +26,7 @@ The checker script verifies the number and heading in columns 1 and 2. If a head
 | §15 | `.odpass` bundle | N | Archive format, bundle verification rules, trust model and limits (§15.3). |
 | §16 | Limits and external statements | N | What the protocol does not adjudicate; durable hosting (§16.1). |
 | §17 | Wallet and key management | N | Issuer keys, recovery limits. |
-| §18 | Interoperability | I | Relation to other standards; §18.2 `did:odp` is informative. |
+| §18 | Interoperability | N/I | Relation to other standards; §18.2 `did:odp` is informative. |
 | §19 | Availability and client policy | N | Offline vs live checks, RPC and hosting availability. |
 | §20 | Edition keys and activation | N | Editions, unit keys, Merkle tree, activation, lifecycle. |
 | §21 | Validation boundaries for v0.7 | N | Input validation limits and deployment-evidence boundary. |
@@ -48,7 +48,7 @@ The checker script verifies the number and heading in columns 1 and 2. If a head
 
 ## `CA-…` identifiers
 
-`CA-N.M` labels (for example `CA-12.1`) are client-application requirement identifiers. They are defined where §22 (and related sections) state them; search `SPEC.md` for the exact label (`grep -n "CA-12.1" SPEC.md`) rather than guessing its meaning.
+`CA-N.M` is a client-application requirement. **It lives in §22.N** (for example `CA-12.1` is in §22.12, `CA-16.5` in §22.16, `CA-2.1` in §22.2); cite it as "CA-12.1, SPEC §22.12", never as "§12". The `(A1)`-style labels in §22 headings are separate. Confirm the exact text with `grep -n "CA-12.1" SPEC.md`; do not guess a label's meaning.
 
 ## Related files that are not in `SPEC.md`
 
