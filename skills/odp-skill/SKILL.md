@@ -16,15 +16,32 @@ This skill helps you find your way around the ODP `specifications` repository. I
 - Do not invent requirements. If you cannot find a rule in the sources, say "I could not find this in the specification" rather than filling the gap from general knowledge about blockchains, NFTs or digital product passports.
 - Say when you are uncertain, and say what you did not check.
 
+## If you have no local clone
+
+Get the specification before answering: `git clone --depth 1 https://github.com/object-digital-passport/specifications` into a temporary directory (or read the raw URLs in [references/cite-and-verify.md](references/cite-and-verify.md)). Always state which commit you read.
+
 ## Rules to follow every time
 
 1. **Read the primary source before answering.** Open the cited `SPEC.md` section (or file) and quote or paraphrase from it. Do not answer ODP rule questions from memory or from this skill.
 2. **Classify every claim** as one of: *rule* (normative text), *explanation* (informative guide), *implementation* (what a given client or contract actually does), *deployment fact* (state of a specific chain or address), or *proposal* (not yet in force). State which one you are giving. See [references/sources-and-status.md](references/sources-and-status.md).
 3. **Pick the generation from trusted data, never from an identifier.** A Passport ID, a Profile ID and the on-chain version byte (`CONTRACT_VERSION`) do **not** identify a generation. `chain/generations.json` is the authoritative list of approved v0.7 generations; it binds a generation to a chain ID, registry address, runtime code hash and ABI identity. See [references/generations.md](references/generations.md).
 4. **Keep verification results separate.** ODP checks yield per-part results (chain record, file hashes, issuer, physical object), not a single "genuine" verdict. A record establishes registration and data commitments, not authenticity, ownership or real-world identity (SPEC §1, §22.16).
-5. **Cite precisely.** Use `SPEC §N` / `§N.M` plus a link to the line or anchor on GitHub. See [references/cite-and-verify.md](references/cite-and-verify.md).
+5. **Cite precisely.** Use `SPEC §N` / `§N.M`. With a local clone add `SPEC.md:<line>` and the commit SHA; add a GitHub link when the reader cannot see your clone. `CA-N.M` lives in §22.N. Example and details: [references/cite-and-verify.md](references/cite-and-verify.md).
 6. **Do not request or handle secrets.** Reads and offline checks need no wallet secret or signature. Test vectors contain public test keys only; never reuse them for real data.
 7. **Planned is not implemented.** Roadmap items, research notes and later versions (for example v0.8) are proposals, not current behavior.
+8. **Mark invented names.** Field names, keys or identifiers you write that are not in the specification or schemas are illustrative; say so. Do not invent new public or machine-readable version identifiers.
+
+## Frequent questions (pointers only; open the section)
+
+| Question | Read |
+|---|---|
+| Passport ID format and who assigns it | SPEC §2, §1.1 |
+| Roles and profile types | SPEC §3 (table); there are exactly four types, `C`, `B`, `P`, `M`. Other letters are not roles |
+| Revocation window, print finalization | SPEC §1.1, **§8** (normative sentence), §22.2 (`CA-2.x`) |
+| `.odpass` structure | SPEC §15; `schema/bundle-0.7/` |
+| Hashing and test vectors | SPEC §10; `schema/vectors/README.md` |
+| Legacy (v0.6) vs v0.7 | SPEC §7 "Superseded lines"; `CA-12.1` in §22.12 |
+| What a client may show as "verified" | SPEC §22.16 and §11 |
 
 ## Where to look first (task router)
 
@@ -62,10 +79,10 @@ More: [references/cite-and-verify.md](references/cite-and-verify.md).
 
 ## Keeping this skill current
 
-The skill stores section numbers, headings and file paths, not spec text, so it only goes stale when `SPEC.md` is renumbered or files move. After such a change, clone the `specifications` repository (`main`) and run, from this repository:
+The skill stores section numbers, headings and file paths, not spec text, so it only goes stale when `SPEC.md` is renumbered or files move. After such a change, clone the `specifications` repository (`main`) and run the script, from the skill repository (`skills/odp-skill/scripts/check-links.mjs`) or from an installed copy (for example `~/.agents/skills/odp-skill/scripts/check-links.mjs`):
 
 ```bash
-node skills/odp-skill/scripts/check-links.mjs /path/to/specifications
+node <skill-dir>/scripts/check-links.mjs /path/to/specifications
 ```
 
-It checks that every `SPEC §N` heading listed in [references/spec-sections.md](references/spec-sections.md) still exists with the same title and that every repository path mentioned in the skill still exists. Fix any reported line, re-run, and keep the skill free of copied spec text. The script checks existence only; it does not check that the descriptions are still accurate, so re-read changed sections.
+It checks that every `SPEC §N` heading listed in [references/spec-sections.md](references/spec-sections.md) still exists with the same title, that a section marked informative contains no MUST/SHOULD, that cited `CA-` labels exist and that every repository path mentioned in the skill still exists. Fix any reported line, re-run, and keep the skill free of copied spec text. The script checks existence only; it does not check that the descriptions are still accurate, so re-read changed sections.
